@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقع طيف - تركيب الإطار العُماني</title>
+<style>
+    body {
+        text-align: center;
+        font-family: sans-serif;
+        direction: rtl;
+        background: #f5f5f5;
+        padding: 20px;
+    }
+
+    #canvas {
+        margin-top: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .btn {
+        background: #d60000;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .signature {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #444;
+    }
+</style>
+</head>
+<body>
+
+<h2>موقع طيف لتركيب الإطار العُماني 🇴🇲</h2>
+
+<input type="file" id="upload" accept="image/*" class="btn"><br><br>
+
+<canvas id="canvas" width="1080" height="1350"></canvas>
+
+<br><br>
+<a id="downloadLink" class="btn" download="framed-image.png" style="display:none;">تحميل الصورة</a>
+
+<p class="signature">تم التصميم بواسطة طيف ✨</p>
+
+<script>
+    const upload = document.getElementById("upload");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const downloadLink = document.getElementById("downloadLink");
+
+    const frame = new Image();
+    frame.src = "oman-frame.png";
+
+    upload.addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            const img = new Image();
+            img.onload = function() {
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+
+                downloadLink.href = canvas.toDataURL("image/png");
+                downloadLink.style.display = "inline-block";
+            };
+            img.src = event.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    });
+</script>
+
+</body>
+</html>
